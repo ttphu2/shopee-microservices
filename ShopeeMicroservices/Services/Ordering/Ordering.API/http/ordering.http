@@ -1,0 +1,101 @@
+# Docker Compose: http://localhost:6003 · dotnet run: http://localhost:5003
+@baseUrl = http://localhost:6003
+# Seeded customer John Doe (OrderingSeedData)
+@customerId = 019a7e00-0000-7000-8000-000000000a01
+# Seeded products mirror ProductCatalog's seed data (CatalogSeedData): iPhone X
+@productId = 019a7e00-0000-7000-8000-000000000301
+# Endpoints answer 200 with { "value": ..., "isSuccessful": true, "validationMessages": null } or isSuccessful false + validationMessages.
+
+### Health check (200 "Healthy" with a sqlserver entry)
+GET {{baseUrl}}/health
+
+### Create order (value = the order; its id is used by the requests below).
+# Name and price come from the Product: 799.00 + 2 x 899.00 → totalPrice 2597.00.
+# @name createOrder
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "shippingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "1 Main Street",
+    "country": "Vietnam",
+    "state": "Ho Chi Minh City",
+    "zipCode": "700000"
+  },
+  "billingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "10 Billing Avenue",
+    "country": "Vietnam",
+    "state": "Ho Chi Minh City",
+    "zipCode": "700000"
+  },
+  "payment": {
+    "cardName": "John Doe",
+    "cardNumber": "4111111111111111",
+    "expiration": "12/28",
+    "cvv": "123"
+  },
+  "items": [
+    {
+      "productId": "{{productId}}",
+      "skuCode": "IPHONE-X-SG-64",
+      "quantity": 1
+    },
+    {
+      "productId": "{{productId}}",
+      "skuCode": "IPHONE-X-SL-256",
+      "quantity": 2
+    }
+  ]
+}
+
+### Get orders, one page (newest first; pageIndex is zero-based, pageSize 1–100, defaults 0 and 10)
+# value = { pageIndex, pageSize, count (all orders), data (this page's orders) }
+GET {{baseUrl}}/orders?pageIndex=0&pageSize=10
+
+### Invalid page (isSuccessful false, Error.InvalidPagination)
+GET {{baseUrl}}/orders?pageIndex=-1&pageSize=500
+
+### Get the customer's orders (newest first)
+GET {{baseUrl}}/orders/customer/{{customerId}}
+
+### Update order (addresses, payment and status; items cannot be changed). Completed or Cancelled orders cannot be updated.
+PUT {{baseUrl}}/orders/{{createOrder.response.body.$.value.id}}
+Content-Type: application/json
+
+{
+  "shippingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "2 Second Street",
+    "country": "Vietnam",
+    "state": "Ha Noi",
+    "zipCode": "100000"
+  },
+  "billingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "10 Billing Avenue",
+    "country": "Vietnam",
+    "state": "Ho Chi Minh City",
+    "zipCode": "700000"
+  },
+  "payment": {
+    "cardName": "John Doe",
+    "cardNumber": "4111111111111111",
+    "expiration": "12/28",
+    "cvv": "123"
+  },
+  "status": "Completed"
+}
+
+### Delete order (no value)
+DELETE {{baseUrl}}/orders/{{createOrder.response.body.$.value.id}}

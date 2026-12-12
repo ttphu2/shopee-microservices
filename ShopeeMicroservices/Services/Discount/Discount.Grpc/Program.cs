@@ -20,7 +20,10 @@ builder.Services.AddInfrastructure(builder.Configuration);
 var app = builder.Build();
 
 // Apply pending migrations; a new database also gets the seed coupons.
-await DatabaseInitializer.InitializeAsync(app.Services);
+if (app.Environment.IsDevelopment())
+{
+    await DatabaseInitializer.InitializeAsync(app.Services);
+}
 
 app.UseSerilogRequestLogging();
 

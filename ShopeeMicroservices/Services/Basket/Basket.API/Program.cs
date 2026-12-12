@@ -27,7 +27,7 @@ var app = builder.Build();
 var isGeneratingOpenApi = Assembly.GetEntryAssembly()?.GetName().Name == "dotnet-swagger";
 
 // Create the database and its table, only if they do not exist yet.
-if (!isGeneratingOpenApi)
+if (app.Environment.IsDevelopment() && !isGeneratingOpenApi)
 {
     await DatabaseInitializer.InitializeAsync(app.Services);
 }

@@ -38,7 +38,7 @@ var app = builder.Build();
 var isGeneratingOpenApi = Assembly.GetEntryAssembly()?.GetName().Name == "dotnet-swagger";
 
 // Seed the database and create its indexes, only if the database does not exist yet.
-if (!isGeneratingOpenApi)
+if (app.Environment.IsDevelopment() && !isGeneratingOpenApi)
 {
     await DatabaseInitializer.InitializeAsync(
         app.Services.GetRequiredService<IMongoClient>(),

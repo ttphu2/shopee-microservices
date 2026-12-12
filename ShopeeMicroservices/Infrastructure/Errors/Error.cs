@@ -8,6 +8,10 @@ public record Error(string Code, string Message)
 
     public static readonly Error AlreadyExists = new("Error.AlreadyExists", "The resource already exists.");
 
+    public static readonly Error InvalidPagination = new(
+        "Error.InvalidPagination",
+        $"The page index must be 0 or more and the page size between 1 and {Pagination.PaginationRequest.MaxPageSize}.");
+
     public static readonly Error OptimisticLocking = new(
         "Error.OptimisticLocking",
         "This data was changed by someone else in the meantime. Reload it and try again.");
