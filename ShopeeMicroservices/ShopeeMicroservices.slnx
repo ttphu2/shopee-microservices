@@ -26,6 +26,7 @@
   </Folder>
  <Folder Name="/Infrastructure/">
     <Project Path="Infrastructure/Infrastructure.csproj" Id="c0c6ecd1-d230-498e-ad95-bd48408aefb8" />
+    <Project Path="Infrastructure.Messaging/Infrastructure.Messaging.csproj" />
   </Folder>
  <Project Path="docker-compose.dcproj">
   <Build />

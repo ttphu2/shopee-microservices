@@ -59,9 +59,6 @@ Content-Type: application/json
 # value = { pageIndex, pageSize, count (all orders), data (this page's orders) }
 GET {{baseUrl}}/orders?pageIndex=0&pageSize=10
 
-### Invalid page (isSuccessful false, Error.InvalidPagination)
-GET {{baseUrl}}/orders?pageIndex=-1&pageSize=500
-
 ### Get the customer's orders (newest first)
 GET {{baseUrl}}/orders/customer/{{customerId}}
 

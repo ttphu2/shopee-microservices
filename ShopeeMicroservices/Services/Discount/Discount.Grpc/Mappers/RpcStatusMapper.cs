@@ -36,7 +36,7 @@ namespace Discount.Grpc.Mappers
         {
             outcome.ThrowIfFailed();
 
-            return outcome.Value!;
+            return outcome.Result!;
         }
 
         private static RpcStatus ToRpcStatus(IReadOnlyList<Error> errors)

@@ -41,7 +41,7 @@ public class Validation<TValue> : ValidationOutcome
 
     public Validation(TValue value)
     {
-        Value = value;
+        Result = value;
     }
 
     public Validation(ValidationMessages validationMessages)
@@ -49,7 +49,7 @@ public class Validation<TValue> : ValidationOutcome
     {
     }
 
-    public TValue? Value { get; }
+    public TValue? Result { get; }
 
     public static implicit operator Validation<TValue>(TValue? value) => Create(value);
 
