@@ -4,6 +4,7 @@ using Basket.Infrastructure;
 using Basket.Infrastructure.Data;
 using HealthChecks.UI.Client;
 using Infrastructure.Exceptions;
+using Infrastructure.Messaging.MassTransit;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 
@@ -21,6 +22,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddMessageBroker(builder.Configuration); // publisher only: no consumers
 
 var app = builder.Build();
 

@@ -58,6 +58,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="BasketEmpty" xml:space="preserve">
+    <value>The basket is empty; add items before checking out.</value>
+  </data>
   <data name="SkuCodesNotUnique" xml:space="preserve">
     <value>Each SKU can appear only once in a basket; use Quantity instead.</value>
   </data>

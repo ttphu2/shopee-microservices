@@ -1,4 +1,5 @@
 using Basket.Application.DTOs;
+using Basket.Application.Handlers.CheckoutBasketCommandHandler;
 using Basket.Application.Handlers.DeleteBasketCommandHandler;
 using Basket.Application.Handlers.GetBasketQueryHandler;
 using Basket.Application.Handlers.StoreBasketCommandHandler;
@@ -30,6 +31,17 @@ namespace Basket.API.Controllers
             CancellationToken cancellationToken)
         {
             var command = storeBasketRequest.Adapt<StoreBasketCommand>() with { UserName = userName };
+
+            return sender.Send(command, cancellationToken);
+        }
+
+        [HttpPost("{userName}/checkout")]
+        public Task<ValidationOutcome> CheckoutBasket(
+            [FromRoute] string userName,
+            [FromBody] CheckoutBasketRequest checkoutBasketRequest,
+            CancellationToken cancellationToken)
+        {
+            var command = checkoutBasketRequest.Adapt<CheckoutBasketCommand>() with { UserName = userName };
 
             return sender.Send(command, cancellationToken);
         }

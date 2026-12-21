@@ -60,6 +60,15 @@ namespace Basket.Application.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to The basket is empty; add items before checking out..
+        /// </summary>
+        internal static string BasketEmpty {
+            get {
+                return ResourceManager.GetString("BasketEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Each SKU can appear only once in a basket; use Quantity instead..
         /// </summary>
         internal static string SkuCodesNotUnique {

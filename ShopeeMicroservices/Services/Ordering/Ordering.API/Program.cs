@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.Json.Serialization;
 using HealthChecks.UI.Client;
 using Infrastructure.Exceptions;
+using Infrastructure.Messaging.MassTransit;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Ordering.Application;
 using Ordering.Infrastructure;
@@ -24,6 +25,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddMessageBroker(builder.Configuration, typeof(Ordering.Application.DependencyInjection).Assembly);
 
 var app = builder.Build();
 
