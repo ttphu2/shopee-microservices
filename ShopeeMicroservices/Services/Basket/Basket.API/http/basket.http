@@ -1,15 +1,19 @@
 # Docker Compose: http://localhost:6001 · dotnet run: http://localhost:5001
 @baseUrl = http://localhost:6001
 @userName = john
-# Product and SKU from ProductCatalog's seed data (CatalogSeedData): iPhone X
+# Products and SKUs from ProductCatalog's seed data (CatalogSeedData): iPhone X and iPhone 17
 @productId = 019a7e00-0000-7000-8000-000000000301
+@iphone17ProductId = 019a7e00-0000-7000-8000-000000000308
+# Seeded Ordering customer John Doe (OrderingSeedData), used by checkout
+@customerId = 019a7e00-0000-7000-8000-000000000a01
 # Basket endpoints answer 200 with { "value": ..., "isSuccessful": true, "validationMessages": null } or isSuccessful false + validationMessages.
 
 ### Health check (200 "Healthy" with npgsql and redis entries)
 GET {{baseUrl}}/health
 
 ### Store basket (value = the basket with its totalPrice). Replaces the whole basket.
-# Each item's coupon from the Discount service is subtracted from its price (seed: IPHONE-X-SG-64 has 50 off → 749.00).
+# Each item's coupon from the Discount service is subtracted from its price
+# (seed: IPHONE-X-SG-64 has 50 off → 749.00, IPHONE-17-BK-256 has 100 off → 999.00).
 PUT {{baseUrl}}/basket/{{userName}}
 Content-Type: application/json
 
@@ -30,7 +34,7 @@ Content-Type: application/json
       "quantity": 2
     },
     {
-      "productId": "{{productId}}",
+      "productId": "{{iphone17ProductId}}",
       "skuCode": "IPHONE-17-BK-256",
       "productName": "iPhone 17",
       "price": 1099.00,
@@ -41,6 +45,41 @@ Content-Type: application/json
 
 ### Get basket
 GET {{baseUrl}}/basket/{{userName}}
+
+### Checkout (no value): publishes BasketCheckoutEvent to RabbitMQ and deletes the basket.
+# Ordering then creates the order; see GET http://localhost:6003/orders/customer/{{customerId}}.
+# Ordering prices items from its own Products (no discounts): 799.00 + 2 x 899.00 + 2 x 1099.00 = 4795.00.
+# Run "Store basket" first; a second checkout gets "not found" because the basket is gone.
+POST {{baseUrl}}/basket/{{userName}}/checkout
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "shippingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "1 Main Street",
+    "country": "Vietnam",
+    "state": "Ho Chi Minh City",
+    "zipCode": "700000"
+  },
+  "billingAddress": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "emailAddress": "john.doe@example.com",
+    "addressLine": "10 Billing Avenue",
+    "country": "Vietnam",
+    "state": "Ho Chi Minh City",
+    "zipCode": "700000"
+  },
+  "payment": {
+    "cardName": "John Doe",
+    "cardNumber": "4111111111111111",
+    "expiration": "12/28",
+    "cvv": "123"
+  }
+}
 
 ### Delete basket (no value)
 DELETE {{baseUrl}}/basket/{{userName}}

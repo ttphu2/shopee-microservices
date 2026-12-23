@@ -1,6 +1,7 @@
 using FluentValidation;
 using Infrastructure.Abstractions.Behaviors;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.FeatureManagement;
 
 namespace Ordering.Application;
 
@@ -16,6 +17,8 @@ public static class DependencyInjection
         });
 
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
+
+        services.AddFeatureManagement();
 
         return services;
     }

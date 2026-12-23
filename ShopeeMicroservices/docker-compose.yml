@@ -32,6 +32,9 @@ services:
   orderingdb:
     image: mcr.microsoft.com/mssql/server:2022-latest
 
+  messagebroker:
+    image: rabbitmq:4-management
+
   ordering.api:
     image: ${DOCKER_REGISTRY-}orderingapi
     build:
