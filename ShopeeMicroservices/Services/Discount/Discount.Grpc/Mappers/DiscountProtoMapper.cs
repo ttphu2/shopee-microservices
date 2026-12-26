@@ -1,9 +1,8 @@
 using Discount.Application.DTOs;
 using Discount.Application.Handlers.CreateDiscountCommandHandler;
 using Discount.Application.Handlers.DeleteDiscountCommandHandler;
-using Discount.Application.Handlers.GetDiscountQueryHandler;
+using Discount.Application.Handlers.GetDiscountsQueryHandler;
 using Discount.Application.Handlers.UpdateDiscountCommandHandler;
-using Discount.Domain.ValueObjects;
 
 namespace Discount.Grpc.Mappers
 {
@@ -12,24 +11,32 @@ namespace Discount.Grpc.Mappers
     {
         private const decimal NanoFactor = 1_000_000_000m;
 
-        public static GetDiscountQuery ToQuery(this GetDiscountRequest request)
+        public static GetDiscountsQuery ToQuery(this GetDiscountsRequest request)
         {
-            return new GetDiscountQuery(new CouponKey(request.ProductId, request.SkuCode));
+            return new GetDiscountsQuery(request.SkuCodes.ToList());
         }
 
         public static CreateDiscountCommand ToCommand(this CreateDiscountRequest request)
         {
-            return new CreateDiscountCommand(request.ProductId, request.SkuCode, request.Description, request.Amount.ToDecimal());
+            return new CreateDiscountCommand(request.SkuCode, request.Description, request.Amount.ToDecimal());
         }
 
         public static UpdateDiscountCommand ToCommand(this UpdateDiscountRequest request)
         {
-            return new UpdateDiscountCommand(request.Id, request.ProductId, request.SkuCode, request.Description, request.Amount.ToDecimal());
+            return new UpdateDiscountCommand(request.Id, request.SkuCode, request.Description, request.Amount.ToDecimal());
         }
 
         public static DeleteDiscountCommand ToCommand(this DeleteDiscountRequest request)
         {
-            return new DeleteDiscountCommand(new CouponKey(request.ProductId, request.SkuCode));
+            return new DeleteDiscountCommand(request.SkuCode);
+        }
+
+        public static GetDiscountsResponse ToResponse(this List<CouponDto> dtos)
+        {
+            var response = new GetDiscountsResponse();
+            response.Coupons.AddRange(dtos.Select(ToResponse));
+
+            return response;
         }
 
         public static CouponResponse ToResponse(this CouponDto dto)
@@ -37,7 +44,6 @@ namespace Discount.Grpc.Mappers
             return new CouponResponse
             {
                 Id = dto.Id,
-                ProductId = dto.ProductId,
                 SkuCode = dto.SkuCode,
                 Description = dto.Description,
                 Amount = dto.Amount.ToDecimalValue()

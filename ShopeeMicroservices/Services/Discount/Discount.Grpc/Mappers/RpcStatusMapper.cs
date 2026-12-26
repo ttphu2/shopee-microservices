@@ -82,8 +82,7 @@ namespace Discount.Grpc.Mappers
             return badRequest;
         }
 
-        // Commands may nest what the proto keeps flat (DeleteDiscountCommand.Key.SkuCode is sku_code on the wire),
-        // so only the last segment of the property path is used, converted to the proto's snake_case.
+        // Commands may nest what the proto keeps flat, so only the last segment of the property path is used, converted to the proto's snake_case.
         private static string ToProtoFieldName(string propertyPath)
         {
             var propertyName = propertyPath[(propertyPath.LastIndexOf('.') + 1)..];

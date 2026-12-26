@@ -10,8 +10,6 @@ namespace Discount.Infrastructure.Data.Configurations
         {
             builder.HasKey(coupon => coupon.Id);
 
-            builder.Property(coupon => coupon.ProductId).IsRequired();
-
             builder.Property(coupon => coupon.SkuCode).IsRequired();
             builder.HasIndex(coupon => coupon.SkuCode).IsUnique();
 

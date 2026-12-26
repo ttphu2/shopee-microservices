@@ -7,7 +7,7 @@ namespace Discount.Application.Mappers
     {
         public static CouponDto ToDto(this Coupon entity)
         {
-            return new CouponDto(entity.Id, entity.ProductId, entity.SkuCode, entity.Description, entity.Amount);
+            return new CouponDto(entity.Id, entity.SkuCode, entity.Description, entity.Amount);
         }
     }
 }

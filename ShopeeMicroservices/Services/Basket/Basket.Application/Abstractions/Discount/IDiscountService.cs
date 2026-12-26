@@ -4,7 +4,9 @@ namespace Basket.Application.Abstractions.Discount;
 
 public interface IDiscountService
 {
-    // Returns the coupon amount per unit for the SKU, 0 when it has no coupon,
-    // or BasketErrors.DiscountUnavailable when the Discount service cannot answer.
-    Task<Validation<decimal>> GetDiscountAmountAsync(string productId, string skuCode, CancellationToken cancellationToken = default);
+    // Returns the coupon amount per unit by SKU code; SKUs without a coupon are left out.
+    // Fails with BasketErrors.DiscountUnavailable when the Discount service cannot answer.
+    Task<Validation<Dictionary<string, decimal>>> GetDiscountAmountsAsync(
+        IEnumerable<string> skuCodes,
+        CancellationToken cancellationToken = default);
 }

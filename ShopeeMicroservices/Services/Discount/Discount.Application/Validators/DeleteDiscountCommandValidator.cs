@@ -7,7 +7,7 @@ namespace Discount.Application.Validators
     {
         public DeleteDiscountCommandValidator()
         {
-            RuleFor(x => x.Key).NotNull().SetValidator(new CouponKeyValidator());
+            RuleFor(x => x.SkuCode).NotEmpty();
         }
     }
 }

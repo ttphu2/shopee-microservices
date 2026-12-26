@@ -10,7 +10,7 @@ namespace Discount.Application.Handlers.DeleteDiscountCommandHandler
     {
         public async Task<ValidationOutcome> Handle(DeleteDiscountCommand request, CancellationToken cancellationToken)
         {
-            var deleted = await couponRepository.DeleteAsync(request.Key, cancellationToken);
+            var deleted = await couponRepository.DeleteAsync(request.SkuCode, cancellationToken);
 
             if (!deleted)
             {

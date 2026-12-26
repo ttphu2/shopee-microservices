@@ -6,7 +6,7 @@ namespace Discount.Grpc.Services
 {
     public class DiscountService(ISender sender) : DiscountProtoService.DiscountProtoServiceBase
     {
-        public override async Task<CouponResponse> GetDiscount(GetDiscountRequest request, ServerCallContext context)
+        public override async Task<GetDiscountsResponse> GetDiscounts(GetDiscountsRequest request, ServerCallContext context)
         {
             var result = await sender.Send(request.ToQuery(), context.CancellationToken);
 

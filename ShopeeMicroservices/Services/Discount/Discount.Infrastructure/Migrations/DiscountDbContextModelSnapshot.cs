@@ -37,10 +37,6 @@ namespace Discount.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("ProductId")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("SkuCode")
                         .IsRequired()
                         .HasColumnType("text");

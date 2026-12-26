@@ -15,29 +15,27 @@ namespace Basket.Infrastructure.Services
 
         private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
-        public async Task<Validation<decimal>>GetDiscountAmountAsync(string productId, string skuCode, CancellationToken cancellationToken = default)
+        public async Task<Validation<Dictionary<string, decimal>>> GetDiscountAmountsAsync(
+            IEnumerable<string> skuCodes,
+            CancellationToken cancellationToken = default)
         {
+            var request = new GetDiscountsRequest();
+            request.SkuCodes.AddRange(skuCodes);
+
             try
             {
-                var coupon = await client.GetDiscountAsync(
-                    new GetDiscountRequest { ProductId = productId, SkuCode = skuCode },
+                var response = await client.GetDiscountsAsync(
+                    request,
                     deadline: DateTime.UtcNow.Add(Timeout),
                     cancellationToken: cancellationToken);
 
-                return ToDecimal(coupon.Amount);
-            }
-            catch (RpcException exception) when (exception.StatusCode == StatusCode.NotFound)
-            {
-                return 0m;
+                return response.Coupons.ToDictionary(
+                    coupon => coupon.SkuCode,
+                    coupon => ToDecimal(coupon.Amount));
             }
             catch (RpcException exception) when (exception.StatusCode != StatusCode.Cancelled)
             {
-                logger.LogWarning(
-                    exception,
-                    "Discount service failed for {ProductId}/{SkuCode} ({StatusCode})",
-                    productId,
-                    skuCode,
-                    exception.StatusCode);
+                logger.LogWarning(exception, "Discount service failed ({StatusCode})", exception.StatusCode);
 
                 return BasketErrors.DiscountUnavailable;
             }
