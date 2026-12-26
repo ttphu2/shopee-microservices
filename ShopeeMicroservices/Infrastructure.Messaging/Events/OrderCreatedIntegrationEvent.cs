@@ -16,4 +16,10 @@ public record OrderCreatedIntegrationEvent : IntegrationEvent
     public IReadOnlyList<OrderedItem> Items { get; init; } = [];
 }
 
-public record OrderedItem(string ProductId, string SkuCode, string ProductName, decimal Price, int Quantity);
+public record OrderedItem(
+    string ProductId,
+    string SkuCode,
+    string ProductName,
+    decimal Price,
+    int Quantity,
+    decimal Discount = 0m);

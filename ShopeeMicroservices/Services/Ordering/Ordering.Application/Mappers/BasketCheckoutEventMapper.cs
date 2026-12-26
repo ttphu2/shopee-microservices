@@ -6,7 +6,8 @@ namespace Ordering.Application.Mappers
 {
     public static class BasketCheckoutEventMapper
     {
-        // The basket's names and prices are dropped: CreateOrder prices each item from Ordering's Product table.
+        // The basket's names and prices are dropped: CreateOrder prices each item from Ordering's Product table,
+        // minus the discount Basket confirmed at checkout.
         public static CreateOrderCommand ToCreateOrderCommand(this BasketCheckoutEvent checkout)
         {
             return new CreateOrderCommand(
@@ -19,7 +20,7 @@ namespace Ordering.Application.Mappers
                     checkout.Payment.Expiration,
                     checkout.Payment.Cvv),
                 checkout.Items
-                    .Select(item => new CreateOrderItemDto(item.ProductId, item.SkuCode, item.Quantity))
+                    .Select(item => new CreateOrderCommandItem(item.ProductId, item.SkuCode, item.Quantity, item.Discount))
                     .ToList());
         }
 

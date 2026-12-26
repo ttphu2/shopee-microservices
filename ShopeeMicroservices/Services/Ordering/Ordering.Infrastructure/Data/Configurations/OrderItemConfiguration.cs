@@ -20,6 +20,7 @@ namespace Ordering.Infrastructure.Data.Configurations
                 .HasConversion(id => id.Value, value => OrderId.Of(value));
 
             builder.Property(item => item.Price).HasPrecision(18, 2);
+            builder.Property(item => item.Discount).HasPrecision(18, 2);
         }
     }
 }

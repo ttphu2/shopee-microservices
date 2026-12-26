@@ -22,7 +22,7 @@ public class Order : Aggregate<OrderId>
 
     public OrderStatus Status { get; private set; }
 
-    public decimal TotalPrice => _orderItems.Sum(item => item.Price * item.Quantity);
+    public decimal TotalPrice => _orderItems.Sum(item => item.FinalPrice * item.Quantity);
 
     public bool IsClosed => Status is OrderStatus.Completed or OrderStatus.Cancelled;
 
@@ -57,7 +57,7 @@ public class Order : Aggregate<OrderId>
     }
 
     // The product's current name and price are copied into the item.
-    public void AddItem(Product product, int quantity)
+    public void AddItem(Product product, int quantity, decimal discount = 0m)
     {
         ArgumentNullException.ThrowIfNull(product);
 
@@ -66,7 +66,7 @@ public class Order : Aggregate<OrderId>
             throw new DomainException($"Order {Id.Value} already contains product '{product.ProductId}' SKU '{product.SkuCode}'.");
         }
 
-        _orderItems.Add(new OrderItem(Id, product.ProductId, product.SkuCode, product.Name, product.Price, quantity));
+        _orderItems.Add(new OrderItem(Id, product.ProductId, product.SkuCode, product.Name, product.Price, discount, quantity));
     }
 
     public void Update(Address shippingAddress, Address billingAddress, Payment payment, OrderStatus status)

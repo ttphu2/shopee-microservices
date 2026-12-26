@@ -1,11 +1,13 @@
 namespace Basket.Application.DTOs
 {
-    // ProductId and SkuCode refer to ProductCatalog's ProductSpu.Id and ProductSku.SkuCode (not checked here).
+    // Discount is null when the Discount service could not be asked.
     public sealed record ShoppingCartItemDto(
         string ProductId,
         string SkuCode,
         string ProductName,
         decimal Price,
+        decimal? Discount,
+        decimal FinalPrice,
         int Quantity
     );
 }

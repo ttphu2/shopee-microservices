@@ -19,6 +19,7 @@ namespace Ordering.Application.Validators
                 item.RuleFor(i => i.ProductId).NotEmpty();
                 item.RuleFor(i => i.SkuCode).NotEmpty();
                 item.RuleFor(i => i.Quantity).GreaterThan(0);
+                item.RuleFor(i => i.Discount).GreaterThanOrEqualTo(0);
             });
 
             RuleFor(x => x.Items)

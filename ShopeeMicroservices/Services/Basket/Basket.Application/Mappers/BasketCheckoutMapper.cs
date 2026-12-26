@@ -22,7 +22,13 @@ namespace Basket.Application.Mappers
                     command.Payment.Expiration,
                     command.Payment.Cvv),
                 Items = basket.Items
-                    .Select(item => new CheckoutItem(item.ProductId, item.SkuCode, item.ProductName, item.Price, item.Quantity))
+                    .Select(item => new CheckoutItem(
+                        item.ProductId,
+                        item.SkuCode,
+                        item.ProductName,
+                        item.Price,
+                        item.Quantity,
+                        item.Discount ?? 0m))
                     .ToList()
             };
         }

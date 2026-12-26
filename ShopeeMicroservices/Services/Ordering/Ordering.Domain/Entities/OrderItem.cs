@@ -16,18 +16,23 @@ public class OrderItem : Entity<OrderItemId>
 
     public decimal Price { get; private set; }
 
+    public decimal Discount { get; private set; }
+
+    public decimal FinalPrice => Price - Discount;
+
     public int Quantity { get; private set; }
 
     private OrderItem()
     {
     }
 
-    internal OrderItem(OrderId orderId, string productId, string skuCode, string productName, decimal price, int quantity)
+    internal OrderItem(OrderId orderId, string productId, string skuCode, string productName, decimal price, decimal discount, int quantity)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(productId);
         ArgumentException.ThrowIfNullOrWhiteSpace(skuCode);
         ArgumentException.ThrowIfNullOrWhiteSpace(productName);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(price);
+        ArgumentOutOfRangeException.ThrowIfNegative(discount);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
         Id = OrderItemId.New();
@@ -36,6 +41,7 @@ public class OrderItem : Entity<OrderItemId>
         SkuCode = skuCode;
         ProductName = productName;
         Price = price;
+        Discount = Math.Min(price, discount);
         Quantity = quantity;
     }
 }

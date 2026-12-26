@@ -1,6 +1,8 @@
 using Basket.Application.Abstractions.Discount;
+using Basket.Application.Errors;
 using Discount.Grpc;
 using Grpc.Core;
+using Infrastructure.Errors;
 using Microsoft.Extensions.Logging;
 
 namespace Basket.Infrastructure.Services
@@ -13,7 +15,7 @@ namespace Basket.Infrastructure.Services
 
         private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
-        public async Task<decimal> GetDiscountAmountAsync(string productId, string skuCode, CancellationToken cancellationToken = default)
+        public async Task<Validation<decimal>>GetDiscountAmountAsync(string productId, string skuCode, CancellationToken cancellationToken = default)
         {
             try
             {
@@ -32,12 +34,12 @@ namespace Basket.Infrastructure.Services
             {
                 logger.LogWarning(
                     exception,
-                    "Discount service failed for {ProductId}/{SkuCode} ({StatusCode}); no discount applied",
+                    "Discount service failed for {ProductId}/{SkuCode} ({StatusCode})",
                     productId,
                     skuCode,
                     exception.StatusCode);
 
-                return 0m;
+                return BasketErrors.DiscountUnavailable;
             }
         }
 

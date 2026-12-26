@@ -12,8 +12,9 @@
 GET {{baseUrl}}/health
 
 ### Store basket (value = the basket with its totalPrice). Replaces the whole basket.
-# Each item's coupon from the Discount service is subtracted from its price
+# price = unit price before discount; the response adds discount and finalPrice from the Discount service
 # (seed: IPHONE-X-SG-64 has 50 off → 749.00, IPHONE-17-BK-256 has 100 off → 999.00).
+# With Discount down the basket is still stored, with discount null on the items that could not be checked.
 PUT {{baseUrl}}/basket/{{userName}}
 Content-Type: application/json
 
@@ -43,12 +44,14 @@ Content-Type: application/json
   ]
 }
 
-### Get basket
+### Get basket (the review step before checkout)
 GET {{baseUrl}}/basket/{{userName}}
 
 ### Checkout (no value): publishes BasketCheckoutEvent to RabbitMQ and deletes the basket.
 # Ordering then creates the order; see GET http://localhost:6003/orders/customer/{{customerId}}.
-# Ordering prices items from its own Products (no discounts): 799.00 + 2 x 899.00 + 2 x 1099.00 = 4795.00.
+# Discounts are looked up again; with Discount down checkout fails and the basket is kept.
+# If a price changed since the basket was stored, checkout fails and saves the new prices: get the basket again, then retry.
+# Ordering prices items from its own Products minus these discounts: 749.00 + 2 x 899.00 + 2 x 999.00 = 4545.00.
 # Run "Store basket" first; a second checkout gets "not found" because the basket is gone.
 POST {{baseUrl}}/basket/{{userName}}/checkout
 Content-Type: application/json

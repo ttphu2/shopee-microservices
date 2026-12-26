@@ -5,5 +5,7 @@ namespace Ordering.Application.DTOs
         string SkuCode,
         string ProductName,
         decimal Price,
+        decimal Discount,
+        decimal FinalPrice,
         int Quantity);
 }

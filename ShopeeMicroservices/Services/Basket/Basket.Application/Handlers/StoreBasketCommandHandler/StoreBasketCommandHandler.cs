@@ -19,20 +19,11 @@ namespace Basket.Application.Handlers.StoreBasketCommandHandler
                 Items = request.Items.Select(item => item.ToEntity()).ToList()
             };
 
-            await ApplyDiscountsAsync(basket, cancellationToken);
+            await discountService.ApplyDiscountsAsync(basket, cancellationToken);
 
             var storedBasket = await basketRepository.StoreBasketAsync(basket, cancellationToken);
 
             return storedBasket.ToDto();
-        }
-
-        private async Task ApplyDiscountsAsync(ShoppingCart basket, CancellationToken cancellationToken)
-        {
-            foreach (var item in basket.Items)
-            {
-                var amount = await discountService.GetDiscountAmountAsync(item.ProductId, item.SkuCode, cancellationToken);
-                item.ApplyDiscount(amount);
-            }
         }
     }
 }

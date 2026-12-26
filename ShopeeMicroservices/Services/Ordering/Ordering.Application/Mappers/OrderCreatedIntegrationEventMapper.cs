@@ -22,7 +22,13 @@ namespace Ordering.Application.Mappers
                     order.ShippingAddress.State,
                     order.ShippingAddress.ZipCode),
                 Items = order.OrderItems
-                    .Select(item => new OrderedItem(item.ProductId, item.SkuCode, item.ProductName, item.Price, item.Quantity))
+                    .Select(item => new OrderedItem(
+                        item.ProductId,
+                        item.SkuCode,
+                        item.ProductName,
+                        item.Price,
+                        item.Quantity,
+                        item.Discount))
                     .ToList()
             };
         }

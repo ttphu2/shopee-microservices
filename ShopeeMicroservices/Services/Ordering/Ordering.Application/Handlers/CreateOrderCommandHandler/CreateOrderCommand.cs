@@ -8,6 +8,6 @@ namespace Ordering.Application.Handlers.CreateOrderCommandHandler
         AddressDto ShippingAddress,
         AddressDto BillingAddress,
         PaymentDto Payment,
-        List<CreateOrderItemDto> Items
+        List<CreateOrderCommandItem> Items
     ) : ICommand<OrderDto>;
 }

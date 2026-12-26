@@ -57,7 +57,14 @@ namespace Ordering.Application.Mappers
 
         private static OrderItemDto ToDto(OrderItem item)
         {
-            return new OrderItemDto(item.ProductId, item.SkuCode, item.ProductName, item.Price, item.Quantity);
+            return new OrderItemDto(
+                item.ProductId,
+                item.SkuCode,
+                item.ProductName,
+                item.Price,
+                item.Discount,
+                item.FinalPrice,
+                item.Quantity);
         }
     }
 }

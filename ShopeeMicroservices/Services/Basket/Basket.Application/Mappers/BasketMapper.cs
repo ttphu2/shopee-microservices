@@ -13,7 +13,7 @@ namespace Basket.Application.Mappers
                 entity.TotalPrice);
         }
 
-        public static ShoppingCartItem ToEntity(this ShoppingCartItemDto dto)
+        public static ShoppingCartItem ToEntity(this StoreBasketItemDto dto)
         {
             return new ShoppingCartItem
             {
@@ -32,6 +32,8 @@ namespace Basket.Application.Mappers
                 entity.SkuCode,
                 entity.ProductName,
                 entity.Price,
+                entity.Discount,
+                entity.FinalPrice,
                 entity.Quantity);
         }
     }

@@ -42,7 +42,7 @@ namespace Ordering.Application.Handlers.CreateOrderCommandHandler
                     return ProductErrors.ProductNotFound(item.ProductId, item.SkuCode);
                 }
 
-                order.AddItem(product, item.Quantity);
+                order.AddItem(product, item.Quantity, item.Discount);
             }
 
             orderRepository.Add(order);
